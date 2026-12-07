@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HomeAI | Smart Home Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">⌂</div>
+            <div>
+                <h2>HomeAI</h2>
+                <small>SMART LIVING</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="active">▦ Dashboard</a>
+            <a href="#devices">▣ Devices</a>
+            <a href="#sensors">◉ Sensors</a>
+            <a href="#energy">⚡ Energy</a>
+            <a href="#activity">◷ Activity</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="online-dot"></span>
+            <div>
+                <strong>System Online</strong>
+                <small>HomeAI Server</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar" id="dashboard">
+
+            <div>
+                <p class="eyebrow">SMART HOME CONTROL CENTER</p>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="top-right">
+                <span class="online-badge">● Online</span>
+
+                <div class="profile">
+                    <div class="avatar">H</div>
+                    <span>Home Admin</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="welcome">
+
+            <div>
+                <p class="eyebrow">YOUR HOME, YOUR CONTROL</p>
+
+                <h2>Welcome to HomeAI 👋</h2>
+
+                <p>Manage your smart home from one place.</p>
+
+                <a href="#devices" class="primary-link">
+                    Manage Devices →
+                </a>
+            </div>
+
+            <div class="welcome-icon">🏡</div>
+
+        </section>
+
+
+        <!-- OVERVIEW CARDS -->
+        <section class="overview">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">▣</div>
+                <div>
+                    <p>Total Devices</p>
+                    <h2>5</h2>
+                    <small>Connected devices</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">◉</div>
+                <div>
+                    <p>Active Devices</p>
+                    <h2 id="activeCount">0</h2>
+                    <small>Currently ON</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⚡</div>
+                <div>
+                    <p>Estimated Power</p>
+                    <h2 id="powerUsage">0 W</h2>
+                    <small>Current consumption</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">🌡️</div>
+                <div>
+                    <p>Temperature</p>
+                    <h2 id="temperature">25 °C</h2>
+                    <small>Indoor temperature</small>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- DEVICES -->
+        <section class="section" id="devices">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">CONTROL CENTER</p>
+                    <h2>Smart Devices</h2>
+                    <p>Control your home appliances.</p>
+                </div>
+
+                <span class="section-tag">5 Devices</span>
+            </div>
+
+
+            <div class="device-grid">
+
+
+                <!-- LIGHT -->
+                <div class="device-card" id="card-light">
+
+                    <div class="device-top">
+                        <div class="device-icon">💡</div>
+                        <span class="status off" id="lightStatus">OFF</span>
+                    </div>
+
+                    <h3>Smart Light</h3>
+                    <p>Living Room</p>
+
+                    <div class="device-controls">
+                        <button class="btn-on"
+                        onclick="controlDevice('light','on')">
+                            Turn ON
+                        </button>
+
+                        <button class="btn-off"
+                        onclick="controlDevice('light','off')">
+                            Turn OFF
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- FAN -->
+                <div class="device-card" id="card-fan">
+
+                    <div class="device-top">
+                        <div class="device-icon">🌀</div>
+                        <span class="status off" id="fanStatus">OFF</span>
+                    </div>
+
+                    <h3>Smart Fan</h3>
+                    <p>Bedroom</p>
+
+                    <div class="device-controls">
+                        <button class="btn-on"
+                        onclick="controlDevice('fan','on')">
+                            Turn ON
+                        </button>
+
+                        <button class="btn-off"
+                        onclick="controlDevice('fan','off')">
+                            Turn OFF
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- AC -->
+                <div class="device-card" id="card-ac">
+
+                    <div class="device-top">
+                        <div class="device-icon">❄️</div>
+                        <span class="status off" id="acStatus">OFF</span>
+                    </div>
+
+                    <h3>Air Conditioner</h3>
+                    <p>Bedroom</p>
+
+                    <div class="device-controls">
+                        <button class="btn-on"
+                        onclick="controlDevice('ac','on')">
+                            Turn ON
+                        </button>
+
+                        <button class="btn-off"
+                        onclick="controlDevice('ac','off')">
+                            Turn OFF
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- TV -->
+                <div class="device-card" id="card-tv">
+
+                    <div class="device-top">
+                        <div class="device-icon">📺</div>
+                        <span class="status off" id="tvStatus">OFF</span>
+                    </div>
+
+                    <h3>Smart TV</h3>
+                    <p>Living Room</p>
+
+                    <div class="device-controls">
+                        <button class="btn-on"
+                        onclick="controlDevice('tv','on')">
+                            Turn ON
+                        </button>
+
+                        <button class="btn-off"
+                        onclick="controlDevice('tv','off')">
+                            Turn OFF
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- DOOR -->
+                <div class="device-card" id="card-door">
+
+                    <div class="device-top">
+                        <div class="device-icon">🚪</div>
+                        <span class="status off" id="doorStatus">CLOSED</span>
+                    </div>
+
+                    <h3>Smart Door</h3>
+                    <p>Main Entrance</p>
+
+                    <div class="device-controls">
+                        <button class="btn-on"
+                        onclick="controlDevice('door','on')">
+                            OPEN
+                        </button>
+
+                        <button class="btn-off"
+                        onclick="controlDevice('door','off')">
+                            CLOSE
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VOICE CONTROL -->
+        <section class="section voice-panel">
+
+            <div class="voice-content">
+
+                <div class="voice-icon">🎙️</div>
+
+                <div>
+                    <p class="eyebrow">AI VOICE ASSISTANT</p>
+
+                    <h2>Control your home with your voice</h2>
+
+                    <p id="voiceText">
+                        Press the microphone and speak.
+                    </p>
+                </div>
+
+            </div>
+
+            <button class="voice-button"
+            id="voiceButton"
+            onclick="startVoice()">
+
+                🎙 Speak Now
+
+            </button>
+
+        </section>
+
+
+        <!-- SENSORS -->
+        <section class="section" id="sensors">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ENVIRONMENT MONITORING</p>
+                    <h2>Home Sensors</h2>
+                    <p>Monitor your home environment.</p>
+                </div>
+            </div>
+
+            <div class="sensor-grid">
+
+                <div class="sensor-card">
+                    <span>🌡️</span>
+                    <div>
+                        <p>Temperature</p>
+                        <h2 id="sensorTemperature">25 °C</h2>
+                    </div>
+                </div>
+
+                <div class="sensor-card">
+                    <span>💧</span>
+                    <div>
+                        <p>Humidity</p>
+                        <h2 id="humidity">50 %</h2>
+                    </div>
+                </div>
+
+                <div class="sensor-card">
+                    <span>👤</span>
+                    <div>
+                        <p>Motion Detection</p>
+                        <h2 id="motion">No Motion</h2>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ENERGY -->
+        <section class="section" id="energy">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ELECTRICITY ANALYTICS</p>
+                    <h2>Energy Monitoring</h2>
+                    <p>Monitor estimated electricity consumption.</p>
+                </div>
+            </div>
+
+            <div class="energy-grid">
+
+                <div class="energy-card">
+                    <span>⚡</span>
+                    <p>Today's Consumption</p>
+                    <h2 id="todayKwh">0.00000 kWh</h2>
+                </div>
+
+                <div class="energy-card">
+                    <span>💰</span>
+                    <p>Estimated Electricity Bill</p>
+                    <h2 id="energyCost">₹0.00</h2>
+                </div>
+
+                <div class="energy-card">
+                    <span>📊</span>
+                    <p>Total Consumption</p>
+                    <h2 id="totalKwh">0.00000 kWh</h2>
+                </div>
+
+            </div>
+
+            <div class="energy-chart-card">
+
+                <div class="energy-status-card">
+    <div>
+        <span class="energy-status-label">LIVE ENERGY STATUS</span>
+        <h3 id="energyStatus">Calculating...</h3>
+        <p id="energyStatusMessage">
+            Checking current appliance usage.
+        </p>
+    </div>
+
+    <div class="energy-status-icon">⚡</div>
+</div>
+
+                <!-- AI ENERGY ADVISOR -->
+<section class="section">
+    <div class="section-heading">
+        <div>
+            <h2>AI Energy Advisor</h2>
+            <p>Smart suggestions to save electricity</p>
+        </div>
+    </div>
+
+    <div class="energy-advisor-card">
+        <div class="advisor-icon">🤖</div>
+
+        <div class="advisor-content">
+            <h3>HomeAI Recommendations</h3>
+            <div id="energySuggestions">
+                <p>Loading energy suggestions...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+                <h3>Power Usage</h3>
+
+                <p>Recent estimated power readings.</p>
+
+                <div id="energyChart">
+                    Waiting for readings...
+                </div>
+
+            </div>
+
+            <div class="energy-tip" id="energyTip">
+                💡 Energy-saving suggestions will appear here.
+            </div>
+
+            <p class="note">
+                Energy readings are estimated using assumed appliance
+                power ratings. Actual readings require an energy meter.
+            </p>
+
+        </section>
+
+
+        <!-- ACTIVITY -->
+        <section class="section" id="activity">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">RECENT EVENTS</p>
+                    <h2>Activity History</h2>
+                    <p>Latest smart home activities.</p>
+                </div>
+            </div>
+
+            <div class="activity-box" id="logs">
+                No activity yet.
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>HomeAI © 2026 | AI Smart Home Automation</p>
+            <p>Designed for smarter living.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
